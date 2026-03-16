@@ -1,0 +1,517 @@
+/*
+    comprehensive_css.css
+    This CSS file aims to cover a broad spectrum of CSS properties, selectors,
+    layout techniques, responsive design, and modern features.
+    It is designed as a learning resource with detailed comments.
+*/
+
+/* SECTION 1: BASIC SELECTORS AND GLOBAL STYLES */
+/* ------------------------------------------- */
+
+/* Universal Selector: Applies styles to every element on the page. */
+* {
+    box-sizing: border-box; /* Ensures padding and border are included in element's total width/height */
+    margin: 0; /* Reset default margins for all elements */
+    padding: 0; /* Reset default paddings for all elements */
+}
+
+/* Element (Type) Selector: Targets specific HTML tags. */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* Class Selector: Targets elements with a specific class attribute. */
+.container {
+    max-width: 960px;
+    margin: 20px auto; /* Centers the container horizontally */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ID Selector: Targets a single unique element with a specific ID attribute. */
+#main-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    border-radius: 8px 8px 0 0; /* Top-left, Top-right, Bottom-right, Bottom-left */
+}
+
+/* Descendant Selector: Targets elements that are descendants of another element. */
+.container h2 {
+    color: #0056b3;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* Child Selector: Targets elements that are direct children of another element. */
+nav > ul {
+    list-style: none; /* Removes default bullet points */
+    display: flex; /* Uses Flexbox for horizontal navigation */
+    justify-content: center;
+    padding: 10px 0;
+    background-color: #e2e6ea;
+    border-radius: 0 0 8px 8px;
+}
+
+nav > ul > li {
+    margin: 0 15px;
+}
+
+/* Attribute Selector: Targets elements based on their attributes. */
+a[target="_blank"] {
+    color: #28a745; /* Green for external links */
+    text-decoration: none; /* Removes underline */
+}
+
+a[target="_blank"]:hover {
+    text-decoration: underline; /* Add underline on hover */
+}
+
+/* SECTION 2: THE BOX MODEL */
+/* ------------------------ */
+
+/* Demonstrating content, padding, border, and margin */
+.box-model-example {
+    width: 200px;
+    height: 100px;
+    background-color: #ffc107; /* Yellow background for content area */
+    padding: 20px; /* Space between content and border */
+    border: 5px solid #dc3545; /* Red border */
+    margin: 30px auto; /* Space outside the border, centers horizontally */
+    text-align: center;
+    line-height: 100px; /* Vertically centers text in this case */
+    color: #343a40;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* SECTION 3: TYPOGRAPHY */
+/* --------------------- */
+
+h1 {
+    font-size: 2.5em; /* Relative to parent's font-size */
+    font-weight: 700; /* Bold */
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.5rem; /* Relative to root HTML font-size */
+    font-style: italic;
+    text-transform: capitalize; /* Makes first letter of each word uppercase */
+    color: #6c757d;
+}
+
+p {
+    font-size: 1em;
+    text-indent: 20px; /* Indents the first line of a paragraph */
+    word-spacing: 2px;
+}
+
+/* SECTION 4: LAYOUT WITH FLEXBOX */
+/* ------------------------------ */
+
+.flex-container {
+    display: flex; /* Makes the container a flex container */
+    flex-direction: row; /* Items arranged in a row (default) */
+    justify-content: space-around; /* Distributes items evenly with space around them */
+    align-items: center; /* Aligns items along the cross-axis (vertically in this case) */
+    flex-wrap: wrap; /* Allows items to wrap to the next line if space is insufficient */
+    gap: 15px; /* Space between flex items (ES6+) */
+    background-color: #e9ecef;
+    padding: 15px;
+    border-radius: 5px;
+    min-height: 200px; /* Give it some height to demonstrate align-items */
+}
+
+.flex-item {
+    background-color: #17a2b8; /* Cyan */
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+    flex-basis: 150px; /* Initial size of a flex item */
+    flex-grow: 1; /* Allows items to grow to fill available space */
+    flex-shrink: 1; /* Allows items to shrink if needed */
+    text-align: center;
+    font-weight: bold;
+}
+
+/* SECTION 5: LAYOUT WITH CSS GRID */
+/* ------------------------------- */
+
+.grid-container {
+    display: grid; /* Makes the container a grid container */
+    grid-template-columns: repeat(
+        3,
+        1fr
+    ); /* 3 columns, each taking an equal fraction of space */
+    grid-template-rows: auto 150px; /* First row height auto, second 150px */
+    gap: 20px; /* Space between grid cells */
+    background-color: #cfe2ff; /* Light blue */
+    padding: 20px;
+    border-radius: 5px;
+    margin-top: 30px;
+}
+
+.grid-item {
+    background-color: #6610f2; /* Purple */
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Span items across multiple columns/rows */
+.grid-item-span {
+    grid-column: 1 / span 2; /* Starts at column line 1, spans 2 columns */
+    background-color: #fd7e14; /* Orange */
+}
+
+/* SECTION 6: POSITIONING */
+/* ---------------------- */
+
+.positioned-section {
+    position: relative; /* Establishes a new positioning context for absolute children */
+    height: 300px;
+    border: 2px dashed #007bff;
+    margin-top: 30px;
+    padding: 10px;
+    overflow: hidden; /* To see sticky behavior better */
+}
+
+.static-box {
+    /* Default position, follows normal document flow */
+    background-color: #f8f9fa;
+    padding: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.relative-box {
+    position: relative; /* Positioned relative to its normal position */
+    top: 10px;
+    left: 10px;
+    background-color: #e9ecef;
+    padding: 10px;
+    border: 1px solid #999;
+    width: 150px;
+}
+
+.absolute-box {
+    position: absolute; /* Positioned relative to its closest positioned ancestor */
+    top: 50px;
+    right: 20px;
+    background-color: #6f42c1; /* Dark purple */
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    z-index: 10; /* Controls stacking order */
+}
+
+.fixed-box {
+    position: fixed; /* Positioned relative to the viewport, stays put on scroll */
+    bottom: 20px;
+    right: 20px;
+    background-color: #20c997; /* Teal */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+.sticky-box {
+    position: sticky; /* Acts like relative until scroll position reaches a threshold, then fixed */
+    top: 0; /* Stays at the top of the viewport when scrolled to */
+    background-color: #ff0000; /* Red */
+    color: white;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    z-index: 50;
+}
+
+/* SECTION 7: PSEUDO-CLASSES AND PSEUDO-ELEMENTS */
+/* ------------------------------------------- */
+
+/* Pseudo-classes: Select elements based on their state. */
+a:hover {
+    color: #dc3545; /* Change color on mouse hover */
+    text-decoration: underline;
+}
+
+li:first-child {
+    font-weight: bold; /* Make the first list item bold */
+    color: #007bff;
+}
+
+li:nth-child(even) {
+    background-color: #f2f2f2; /* Alternate row colors for lists */
+}
+
+input[type="text"]:focus {
+    border-color: #007bff; /* Change border color when input is focused */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none; /* Remove default browser outline */
+}
+
+/* Pseudo-elements: Style specific parts of an element. */
+.intro::before {
+    content: "Read: "; /* Inserts text before the element's content */
+    font-style: italic;
+    color: #6c757d;
+}
+
+.paragraph-with-after::after {
+    content: " (End of paragraph)"; /* Inserts text after the element's content */
+    font-size: 0.8em;
+    color: #adb5bd;
+}
+
+/* First line and first letter */
+.first-line-letter::first-line {
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.first-line-letter::first-letter {
+    font-size: 2em;
+    float: left; /* Makes the letter drop-cap style */
+    margin-right: 5px;
+    line-height: 1;
+}
+
+/* SECTION 8: TRANSITIONS AND ANIMATIONS */
+/* ----------------------------------- */
+
+.button-transition {
+    background-color: #6c757d; /* Grey */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease-in-out,
+        transform 0.3s ease-in-out;
+    /* Smooth transition for background-color and transform over 0.3 seconds */
+}
+
+.button-transition:hover {
+    background-color: #343a40; /* Darker grey */
+    transform: scale(1.05); /* Slightly enlarge the button */
+}
+
+/* Keyframe Animation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animated-box {
+    width: 100px;
+    height: 100px;
+    background-color: #ffc107; /* Yellow */
+    margin: 30px auto;
+    border-radius: 50%; /* Makes it a circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #343a40;
+    font-weight: bold;
+    animation: pulse 2s infinite alternate; /* Apply the 'pulse' animation */
+    /* animation: [name] [duration] [iteration-count] [direction] [timing-function] [delay] [fill-mode]; */
+}
+
+/* SECTION 9: CSS CUSTOM PROPERTIES (VARIABLES) */
+/* ------------------------------------------ */
+
+:root {
+    /* The ':root' pseudo-class represents the HTML element, where global vars are often defined */
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --spacing-unit: 10px;
+    --border-radius-default: 5px;
+}
+
+.variable-example {
+    background-color: var(--primary-color); /* Use the defined variable */
+    color: white;
+    padding: calc(
+        var(--spacing-unit) * 2
+    ); /* Use calc() for calculations with vars */
+    border-radius: var(--border-radius-default);
+    margin-top: var(--spacing-unit);
+}
+
+/* SECTION 10: RESPONSIVE DESIGN (MEDIA QUERIES) */
+/* ------------------------------------------- */
+
+/* Styles for screens smaller than 768px (e.g., tablets in portrait, mobile phones) */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    nav > ul {
+        flex-direction: column; /* Stack navigation items vertically */
+        align-items: center;
+    }
+
+    .flex-container {
+        flex-direction: column; /* Stack flex items vertically */
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr; /* Single column for grid on small screens */
+    }
+
+    .grid-item-span {
+        grid-column: 1 / span 1; /* Reset span for single column layout */
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}
+
+/* Styles for screens smaller than 480px (e.g., mobile phones) */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+
+    .box-model-example {
+        width: auto; /* Auto width */
+        margin-left: 10px;
+        margin-right: 10px;
+        padding: 10px;
+        border-width: 2px;
+    }
+
+    .fixed-box {
+        bottom: 5px;
+        right: 5px;
+        padding: 5px 8px;
+        font-size: 0.8em;
+    }
+}
+
+/* SECTION 11: ADVANCED BACKGROUNDS AND BORDERS */
+/* ------------------------------------------- */
+
+.advanced-bg-border {
+    width: 300px;
+    height: 150px;
+    margin: 30px auto;
+    background-image:
+        linear-gradient(to right, #f06, #fca),
+        /* Multiple background layers */
+        url("https://via.placeholder.com/300x150?text=Overlay");
+    background-size:
+        cover,
+        50px 50px; /* Different sizes for layers */
+    background-position:
+        center,
+        top left;
+    background-repeat: no-repeat, repeat;
+    border: 10px solid transparent; /* Transparent border */
+    border-image: linear-gradient(45deg, #007bff, #28a745) 1; /* Gradient border */
+    border-radius: 15px;
+    text-align: center;
+    line-height: 150px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* SECTION 12: SHADOWS AND FILTERS */
+/* ------------------------------- */
+
+.shadow-filter-example {
+    background-color: #fff;
+    padding: 20px;
+    margin: 30px auto;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3); /* Horizontal, Vertical, Blur, Spread, Color */
+    text-shadow: 2px 2px 4px #ccc; /* Horizontal, Vertical, Blur, Color */
+    filter: drop-shadow(5px 5px 5px rgba(0, 0, 0, 0.3))
+        /* Shadow for non-rectangular shapes */;
+}
+
+img.filtered-image {
+    width: 200px;
+    height: auto;
+    margin: 20px auto;
+    display: block;
+    filter: grayscale(80%) saturate(150%) blur(2px); /* Apply various visual filters */
+    transition: filter 0.5s ease;
+}
+
+img.filtered-image:hover {
+    filter: none; /* Remove filters on hover */
+}
+
+/* SECTION 13: Z-INDEX (STACKING CONTEXT) */
+/* -------------------------------------- */
+
+.z-index-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    border: 2px solid #ff0000;
+    margin: 30px auto;
+}
+
+.z-box {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    opacity: 0.9;
+}
+
+.z-box-1 {
+    background-color: purple;
+    top: 20px;
+    left: 20px;
+    z-index: 1; /* Lower z-index means it will be behind elements with higher z-index */
+}
+
+.z-box-2 {
+    background-color: green;
+    top: 50px;
+    left: 50px;
+    z-index: 2; /* Higher z-index means it will be in front */
+}
+
+.z-box-3 {
+    background-color: blue;
+    top: 80px;
+    left: 80px;
+    z-index: 3;
+}
