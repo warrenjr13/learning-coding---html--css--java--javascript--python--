@@ -1,3 +1,4 @@
+/*
 import java.util.Random;
 import java.util.Scanner;
 
@@ -30,5 +31,15 @@ public class MyClass {
             System.out.println();
         }
 
-  }
+  }class
+}
+*/
+
+
+
+
+public class java_cards{
+    public static void main(String []args){
+        System.out.println("hello world! this is dsa in java");
+    }
 }

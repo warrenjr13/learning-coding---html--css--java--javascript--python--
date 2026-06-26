@@ -1,43 +1,40 @@
-.title{
+.title {
     width: 50%;
     padding: 25px;
-    position:sticky;
+    position: sticky;
     top: -10px;
     left: 20%;
     right: 20%;
     font-size: 2em;
     text-align: center;
     font-weight: 100;
-    font-family: 'sans-serif';
+    font-family: "sans-serif";
     color: rgb(0, 0, 0);
     background-color: chocolate;
     border-radius: 10px;
-    border-color:rgb(255, 128, 1);
+    border-color: rgb(255, 128, 1);
     border-width: 5px;
     border-style: solid;
-    box-shadow:3px 3px 5px;
+    box-shadow: 3px 3px 5px;
     text-shadow: 5px 3px 3px rgb(112, 43, 8);
-    
 }
 
-.paragraph{
+.paragraph {
     margin-top: 10px;
     color: rgb(255, 255, 255);
     background-color: rgba(120, 65, 14, 0.663);
-    border-color:rgb(208, 121, 34);
+    border-color: rgb(208, 121, 34);
     border-width: 2px;
     padding: 15px;
     border-style: solid;
     display: flex;
 }
 
-body{
+body {
     background-color: rgb(252, 200, 161);
 }
 
-
-
-.transformation{
+.transformation {
     margin: auto auto;
     text-align: center;
     align-content: center;
@@ -47,40 +44,36 @@ body{
     background-color: rgb(190, 13, 13);
     box-shadow: 3px 3px 5px;
     animation-name: spin;
-    animation-duration: 4s;  
-    animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); 
+    animation-duration: 4s;
+    animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1);
     animation-iteration-count: 1;
-    animation-delay: 3s; 
+    animation-delay: 3s;
     animation-direction: alternate;
     animation-fill-mode: forwards;
 }
 
-    .transformation:hover{
-        animation-play-state: paused;
+.transformation:hover {
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    0% {
     }
+    50% {
+        scale: 2;
+        transform: rotate(0);
+        border-radius: 0;
+        opacity: 100%;
+    }
+    100% {
+        transform: rotate(360deg);
+        border-radius: 50%;
+        scale: 4;
+        opacity: 30%;
+    }
+}
 
-
-    @keyframes spin{
-        0%{
-            
-        }
-        50%{
-            scale: 2;
-            transform: rotate(0);
-            border-radius:0;
-            opacity: 100%;
-        }
-        100%{
-            transform: rotate(360deg);
-            border-radius: 50%;
-            scale: 4;
-            opacity: 30%;
-        }
-}    
-
-
-
-.loading{
+.loading {
     position: fixed;
     left: 50%;
     top: 50%;
@@ -89,7 +82,9 @@ body{
     width: 50px;
     height: 50px;
     border-color: rgb(0, 166, 255);
-    box-shadow: 0 0 10px rgb(2, 255, 255), 0 0 20px white inset;
+    box-shadow:
+        0 0 10px rgb(2, 255, 255),
+        0 0 20px white inset;
     border-width: 10px;
     border-style: solid;
     border-radius: 10%;
@@ -100,19 +95,17 @@ body{
     animation-timing-function: ease;
 }
 
-    @keyframes loading{
-        0%{
-            transform: rotate(0);
-        }
-        80%{
-            transform: rotate(360deg);
-        }
-        100%{
-            transform: rotate(360deg);
-        }
+@keyframes loading {
+    0% {
+        transform: rotate(0);
     }
-
-
+    80% {
+        transform: rotate(360deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
 
 .loadscreen {
     position: fixed;
@@ -123,24 +116,42 @@ body{
     height: 100%;
     background-color: rgb(0, 0, 0);
     z-index: 9998;
-    animation-delay:2s;
+    animation-delay: 2s;
     animation-name: fadeout;
     animation-fill-mode: forwards;
     animation-duration: 3s;
     animation-timing-function: ease-out;
 }
 
-    @keyframes fadeout{
-        0%{
-            border-radius: 0;
-            opacity: 100%;
-        }
-        100%{
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            scale:0;
-            border-radius: 50%;
-            opacity: 50%;
-        }
+@keyframes fadeout {
+    0% {
+        border-radius: 0;
+        opacity: 100%;
     }
+    100% {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        scale: 0;
+        border-radius: 50%;
+        opacity: 50%;
+    }
+}
+
+/*
+background-color: rgba(255, 255, 255, 0.4);
+-webkit-backdrop-filter: blur(5px);
+backdrop-filter: blur(2px);
+padding: 20px;
+margin: 30px;
+height: 350px;
+font-weight: bold;
+border-radius: 10px;
+box-shadow: black inset 0 0 4px,white inset 0 0 7px, black 4px 4px 5px;
+display: block;
+justify-content: space-evenly/space-around;
+align-content: stretch|center|flex-start|flex-end|space-between|space-around|space-evenly|initial|inherit;
+flex-direction: row/column;
+font-stretch: ultra-condensed|extra-condensed|condensed|semi-condensed|normal|semi-expanded|expanded|extra-expanded|ultra-expanded|initial|inherit;
+overflow-wrap: break-word/;
+*/

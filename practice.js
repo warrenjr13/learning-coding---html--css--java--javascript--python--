@@ -46,3 +46,9 @@ title.style.color = "blue";
 */
 
 
+function card(suite,value){
+    this.suite=s;
+    this.value=v;
+} 
+
+const card1 = new card("Hearts", "Ace");
