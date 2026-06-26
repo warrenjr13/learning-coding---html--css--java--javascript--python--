@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="1000000000000000000000">
+    <meta name="description" content="This is a description of the webpage. It provides an overview of the content and purpose of the page.">
+    <meta name="keywords" content="HTML, CSS, JavaScript, Web Development, Programming">
+    <meta name="author" content="Warren Onyango">
+    <title>Document</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <h1 id="bigheading"></h1>
+    <p id="paragraph"></p>
+    
+    <input id="input"><br/><br/>
+    <button id="mysubbmit">Submit</button>
+    
+    <label id="label">0</label>
+    <div id="btncontainer">
+        <button id="increase" class="buttons">increase</button>
+        <button id="decrease" class="buttons">decrease</button>
+        <button id="resetbtn" class="buttons">reset</button>
+    </div>
+    <div id="box">
+        <div id="box2"></div>
+    </div>
+
+    <label id="randomnumlabel">0</label>
+    <br/>
+
+    <button id="randomgen">generate random number</button><br>
+    <input type="text" id="userAge"><br>
+    <label id="age"></label><br>
+    <button id="agereview">click for age review</button><br>
+
+    <input type="checkbox" id="subscribe">
+    <label for="subscribe">Subscribe</label><br>
+
+    <input type="radio" id="Visa" name="card">
+    <label for="Visa">Visa</label><br>
+
+    <input type="radio" id="Mastercard" name="card">
+    <label for="Mastercard">Mastercard</label><br>
+
+    <input type="radio" id="Mpesa" name="card">
+    <label for="Mpesa">Mpesa</label><br>
+
+    <input type="radio" id="PayPal" name="card">
+    <label for="PayPal">PayPal</label><br>
+
+    <label id="cardlabel"></label>
+
+    <button type="submit" id="cardsubmit">submit</button>
+    
+    <div id="passwordcontainer">
+        <label id="passwordlabel">Random Password Generator</label><br>
+        <div id="passwordiv">
+        <input id="passwordinput" type="text" placeholder="enter password"><div id="passwordicon"></div>    
+        </div>
+        <button id="passwordbutton">Generate Password</button>
+    </div>
+
+    
+    <form id="temp-container">
+        <h1 id="temp-title">Temperature conversion:</h1>
+        <input id="temp-input" type="text"></input><br>
+
+        <div>
+            <input type="radio" name="temp-conversion-type" class="temp-type" id="toFahrenheit"></input>
+            <label for="toFahrenheit">Celsius to Fahrenheit</label><br>
+        </div>
+        <div>
+            <input type="radio" name="temp-conversion-type" class="temp-type" id="toCelsius"></input>
+            <label for="toCelsius">Fahrenheit to Celsius</label><br>
+        </div>
+                
+            
+        <button type="button" id="temp-submit-btn" onclick="convert()">submit</button>
+        <p id="temp-answer"></p>
+    </form>
+
+    <div id="dice-container">
+        <h1>Dice Roller</h1>
+        <label># of dice</label>
+        <input type="text" id="dice_input" value="1" min="1" ></input>
+        <button onclick="rollDice()" id="dice_button">Roll Dice</button>
+        <div id="diceResult"></div>
+        <div id="diceImage"></div>
+    </div>
+<!--
+    <div id="dices-container">
+        <div><image src=" dice 1.png"></image></div>
+        <div><image src=" dice 2.png"></image></div>
+        <div><image src=" dice 3.png"></image></div>
+        <div><image src=" dice 4.png"></image></div>
+        <div><image src=" dice 5.png"></image></div>
+        <div><image src=" dice 6.png"></image></div>
+    </div>
+
+    <script src="javascript.js"></script>
+-->
+</body>
+</html>
